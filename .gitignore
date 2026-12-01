@@ -2,6 +2,7 @@
 git_auto.log
 
 venv/
+.venv/
 __pycache__/
 *.py[cod]
 .env

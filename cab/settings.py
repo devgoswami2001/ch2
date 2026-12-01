@@ -20,10 +20,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-tua8p1nwqi*hx(3qs*^il(=v1g7!&(6a@v8ahzo#27k(ez$daf'
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-local-development-only',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False').lower() == 'true'
 
 #ALLOWED_HOSTS = ['*', '13.127.247.205', 'chaudharytoursandtravels.in', 'www.chaudharytoursandtravels.in']
 ALLOWED_HOSTS = [
@@ -147,6 +150,7 @@ AUTH_USER_MODEL = 'car.CustomUser'
 CSRF_TRUSTED_ORIGINS = [
     'https://chaudharytoursandtravels.in',
     'https://www.chaudharytoursandtravels.in',
+    'https://*.vercel.app',
 ]
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 CSRF_COOKIE_SECURE = True
